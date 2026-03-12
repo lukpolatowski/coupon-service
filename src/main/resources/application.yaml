@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: coupon-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/coupons
+    username: user
+    password: pass
+  jpa:
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+      ddl-auto: update
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when_authorized
+
+server:
+  forward-headers-strategy: framework
+
